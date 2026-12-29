@@ -47,12 +47,14 @@ az login
 ./scripts/create-state-storage.sh
 
 cd infra
-cp backend.hcl.example backend.hcl            # add the storage account name
-cp terraform.tfvars.example terraform.tfvars  # add your values
+cp backend.hcl.example backend.hcl
+cp terraform.tfvars.example terraform.tfvars
 terraform init -backend-config=backend.hcl
 terraform apply
 cd ..
 ```
+
+`backend.hcl` holds the state storage account name, which the first script prints. `terraform.tfvars` holds the subscription ID and the alert email.
 
 **2. Fill in the Kubernetes files and connect to the cluster**
 
@@ -67,7 +69,7 @@ az aks get-credentials -g rg-taskflow -n aks-taskflow
 |---|---|
 | `AZURE_CLIENT_ID` | `github_client_id` |
 | `AZURE_TENANT_ID` | `tenant_id` |
-| `AZURE_SUBSCRIPTION_ID` | your subscription ID |
+| `AZURE_SUBSCRIPTION_ID` | Azure subscription ID |
 | `ACR_NAME` | `acr_name` |
 
 Commit the `k8s` changes and push. The pipeline builds the image and updates the tag.

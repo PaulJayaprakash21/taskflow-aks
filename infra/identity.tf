@@ -1,4 +1,3 @@
-# ---------- Key Vault ----------
 resource "azurerm_key_vault" "this" {
   name                       = "kv-${local.unique}"
   location                   = azurerm_resource_group.this.location
@@ -28,7 +27,6 @@ resource "azurerm_key_vault_secret" "api_key" {
   depends_on   = [azurerm_role_assignment.deployer_kv]
 }
 
-# ---------- Identity used by the pods (workload identity) ----------
 resource "azurerm_user_assigned_identity" "app" {
   name                = "id-${var.name}-app"
   location            = azurerm_resource_group.this.location
@@ -57,7 +55,6 @@ resource "azurerm_role_assignment" "app_table" {
   principal_id         = azurerm_user_assigned_identity.app.principal_id
 }
 
-# ---------- Identity used by GitHub Actions (OIDC, no stored password) ----------
 resource "azurerm_user_assigned_identity" "github" {
   name                = "id-${var.name}-github"
   location            = azurerm_resource_group.this.location

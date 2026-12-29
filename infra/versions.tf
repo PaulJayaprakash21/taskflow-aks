@@ -12,7 +12,6 @@ terraform {
     }
   }
 
-  # Settings come from backend.hcl
   backend "azurerm" {}
 }
 

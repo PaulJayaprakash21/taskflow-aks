@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Puts the Terraform outputs into the k8s files. Run once after terraform apply.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

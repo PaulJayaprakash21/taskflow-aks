@@ -16,7 +16,6 @@ resource "azurerm_resource_group" "this" {
   tags     = var.tags
 }
 
-# ---------- Network ----------
 resource "azurerm_virtual_network" "this" {
   name                = "vnet-${var.name}"
   location            = azurerm_resource_group.this.location
@@ -39,7 +38,6 @@ resource "azurerm_subnet" "appgw" {
   address_prefixes     = ["10.20.16.0/24"]
 }
 
-# ---------- Container registry ----------
 resource "azurerm_container_registry" "this" {
   name                = "acr${local.unique}"
   location            = azurerm_resource_group.this.location
@@ -49,7 +47,6 @@ resource "azurerm_container_registry" "this" {
   tags                = var.tags
 }
 
-# ---------- AKS ----------
 resource "azurerm_log_analytics_workspace" "this" {
   name                = "log-${var.name}"
   location            = azurerm_resource_group.this.location
@@ -87,19 +84,16 @@ resource "azurerm_kubernetes_cluster" "this" {
     dns_service_ip = "10.21.0.10"
   }
 
-  # Application Gateway Ingress Controller
   ingress_application_gateway {
     gateway_name = "agw-${var.name}"
     subnet_id    = azurerm_subnet.appgw.id
   }
 
-  # Secrets Store CSI Driver for Key Vault
   key_vault_secrets_provider {
     secret_rotation_enabled  = true
     secret_rotation_interval = "2m"
   }
 
-  # Container Insights
   oms_agent {
     log_analytics_workspace_id      = azurerm_log_analytics_workspace.this.id
     msi_auth_for_monitoring_enabled = true
@@ -118,7 +112,6 @@ resource "azurerm_role_assignment" "agic_network" {
   principal_id         = azurerm_kubernetes_cluster.this.ingress_application_gateway[0].ingress_application_gateway_identity[0].object_id
 }
 
-# ---------- Task data ----------
 resource "azurerm_storage_account" "tasks" {
   name                            = "st${local.unique}"
   location                        = azurerm_resource_group.this.location

@@ -11,4 +11,4 @@ resources:
 images:
   - name: taskflow
     newName: <ACR_NAME>.azurecr.io/taskflow
-    newTag: latest # the pipeline updates this
+    newTag: latest

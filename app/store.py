@@ -1,4 +1,3 @@
-"""Where tasks are saved: memory when running locally, Azure Table Storage on AKS."""
 import os
 
 PARTITION = "tasks"
@@ -27,7 +26,6 @@ class TableStore:
         from azure.data.tables import TableServiceClient
         from azure.identity import DefaultAzureCredential
 
-        # Signs in with the pod's managed identity, so there is no storage key to keep
         service = TableServiceClient(endpoint=endpoint, credential=DefaultAzureCredential())
         self.table = service.get_table_client("tasks")
 

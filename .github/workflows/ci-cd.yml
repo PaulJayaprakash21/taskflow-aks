@@ -23,7 +23,6 @@ jobs:
       - run: terraform -chdir=infra init -backend=false
       - run: terraform -chdir=infra validate
 
-  # Runs only after the Azure variables are added to the repo settings
   deploy:
     needs: test
     if: github.event_name == 'push' && vars.ACR_NAME != ''
@@ -45,7 +44,6 @@ jobs:
           az acr login --name ${{ vars.ACR_NAME }}
           docker build -t $IMAGE:$GITHUB_SHA .
           docker push $IMAGE:$GITHUB_SHA
-      # Argo CD sees this commit and rolls out the new image
       - name: Update the image tag in k8s
         run: |
           cd k8s

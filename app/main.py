@@ -1,4 +1,3 @@
-"""TaskFlow: a small task management REST API."""
 import os
 import uuid
 from datetime import datetime, timezone
@@ -24,7 +23,6 @@ class TaskUpdate(BaseModel):
 
 
 def check_api_key(x_api_key: str = Header(default="")):
-    # On AKS the key is a file mounted from Key Vault. Locally there is no key.
     key_file = os.getenv("API_KEY_FILE")
     if not key_file:
         return
