@@ -1,0 +1,4 @@
+resource_group_name  = "rg-tfstate"
+storage_account_name = "name-from-create-state-storage.sh"
+container_name       = "tfstate"
+key                  = "taskflow.tfstate"

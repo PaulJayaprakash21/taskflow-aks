@@ -1,0 +1,9 @@
+.git
+.github
+.venv
+infra
+k8s
+argocd
+docs
+tests
+**/__pycache__

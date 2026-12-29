@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+.env
+.DS_Store
+backend.hcl

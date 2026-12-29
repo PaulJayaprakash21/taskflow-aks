@@ -1,0 +1,9 @@
+output "resource_group" { value = azurerm_resource_group.this.name }
+output "aks_name" { value = azurerm_kubernetes_cluster.this.name }
+output "acr_name" { value = azurerm_container_registry.this.name }
+output "acr_login_server" { value = azurerm_container_registry.this.login_server }
+output "key_vault_name" { value = azurerm_key_vault.this.name }
+output "table_endpoint" { value = azurerm_storage_account.tasks.primary_table_endpoint }
+output "app_client_id" { value = azurerm_user_assigned_identity.app.client_id }
+output "github_client_id" { value = azurerm_user_assigned_identity.github.client_id }
+output "tenant_id" { value = data.azurerm_client_config.current.tenant_id }

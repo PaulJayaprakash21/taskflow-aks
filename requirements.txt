@@ -1,0 +1,4 @@
+fastapi>=0.115,<1.0
+uvicorn>=0.32,<1.0
+azure-identity>=1.19,<2.0
+azure-data-tables>=12.5,<13.0

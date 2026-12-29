@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: taskflow
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - keyvault.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+images:
+  - name: taskflow
+    newName: <ACR_NAME>.azurecr.io/taskflow
+    newTag: latest # the pipeline updates this
